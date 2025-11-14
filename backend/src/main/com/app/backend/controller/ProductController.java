@@ -2,8 +2,8 @@ package com.app.backend.controller;
 
 import com.app.backend.dto.loginRequest;
 import com.app.backend.dto.loginResponde;
-import com.app.backend.model.Category;
-import com.app.backend.repository.UserRepository;
+import com.app.backend.model.Product;
+import com.app.backend.repository.ProductRepository;
 import com.com.app.baclend.security.JwtTokenProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -54,7 +54,7 @@ public class ProductController {
     @PreAuthorized("hasAnyRole('ADMIN')")
     public ResponseEntity<Product> deleteProduct(@PathVariable Long id, @Valid @RequestBody Product product) {
         productService.delete(id);
-        return ResponseEntity.ok(new MessageResponse("categoria eliminada exitosamente"));
+        return ResponseEntity.ok(new MessageResponse("producto eliminado exitosamente"));
 
     }
 
