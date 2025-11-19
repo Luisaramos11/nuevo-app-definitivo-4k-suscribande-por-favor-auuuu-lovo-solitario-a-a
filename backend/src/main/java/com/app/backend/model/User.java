@@ -66,8 +66,12 @@ public class User{
         this.role = role;
     }
 
-    public String getRole(){
-        return role.name();
+    public Role getRole(){
+        return role;
+    }
+
+    public String getRoleName(){
+        return role != null ? role.name() : null;
     }
 
     public void setActive(Boolean active){

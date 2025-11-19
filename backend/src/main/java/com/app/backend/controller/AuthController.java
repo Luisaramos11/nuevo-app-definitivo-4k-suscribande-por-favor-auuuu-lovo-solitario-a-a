@@ -29,6 +29,8 @@ public class AuthController {
     @PostMapping(value= "/login", consumes = "application/json", produces = "application/json")
     public ResponseEntity<?> login(@RequestBody LoginRequest loginRequest){
         try{
+            System.out.println("Intentando login con usuario: " + loginRequest.getUsername());
+            
             Authentication authentication = authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
                     loginRequest.getUsername(),
@@ -40,10 +42,14 @@ public class AuthController {
             
             User user = userRepository.findByUsername(loginRequest.getUsername())
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+                
+            System.out.println("Login exitoso para usuario: " + user.getUsername() + " con rol: " + user.getRole());
             return ResponseEntity.ok(new LoginResponse(jwt,user));
         
         } catch (Exception e) {
-            return ResponseEntity.badRequest().body("{\"error\":\"Credenciales invalidas\"}");
+            System.out.println("Error en login: " + e.getMessage());
+            e.printStackTrace();
+            return ResponseEntity.badRequest().body("{\"error\":\"Credenciales invalidas: " + e.getMessage() + "\"}");
         }
     }
 }

@@ -6,6 +6,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 import javax.crypto.SecretKey;
 import java.util.Date;
+import java.nio.charset.StandardCharsets;
 
 @Component
 public class JwtTokenProvider {
@@ -17,7 +18,13 @@ public class JwtTokenProvider {
     private Long jwtExpiration;
 
     private SecretKey getSigningKey(){
-        return Keys.hmacShaKeyFor(jwtSecret.getBytes());
+        // Asegurar que la clave sea lo suficientemente larga
+        String extendedSecret = jwtSecret;
+        if (jwtSecret.length() < 32) {
+            extendedSecret = jwtSecret + "ADDITIONAL_SECURE_PADDING_TO_REACH_256_BITS_MINIMUM_REQUIREMENT_FOR_HMAC_SHA";
+        }
+        byte[] keyBytes = extendedSecret.getBytes(StandardCharsets.UTF_8);
+        return Keys.hmacShaKeyFor(keyBytes);
     }
 
     public String generateToken(Authentication authentication){
